@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>송금앱 리뷰 레이더</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (max 1080px), summary → evidence → backlog; data tables scroll inside their own frames */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#14202e; --muted:#5b6878; --line:#dde2e9;
+  --accent:#0f6e74; --accent-soft:#e2f1f1;
+  --good:#2f7d4a; --warn:#b26a00; --bad:#b3362c; --bad-soft:#fbe9e7; --warn-soft:#fdf1dd; --good-soft:#e5f2e9;
+  --star5:#0f6e74; --star4:#5ea3a6; --star3:#b9c3cc; --star2:#e0a35c; --star1:#c4483d;
+  --display:"Gothic A1","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f151c; --surface:#16202a; --ink:#e4eaf0; --muted:#94a2b2; --line:#2a3644;
+  --accent:#5cc3c8; --accent-soft:#163338;
+  --good:#6cc28a; --warn:#e7a948; --bad:#ef7d72; --bad-soft:#3a1f1d; --warn-soft:#382a14; --good-soft:#18301f;
+  --star5:#4fb5ba; --star4:#2f7f83; --star3:#4b5866; --star2:#b9813f; --star1:#d8584c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151c; --surface:#16202a; --ink:#e4eaf0; --muted:#94a2b2; --line:#2a3644;
+  --accent:#5cc3c8; --accent-soft:#163338;
+  --good:#6cc28a; --warn:#e7a948; --bad:#ef7d72; --bad-soft:#3a1f1d; --warn-soft:#382a14; --good-soft:#18301f;
+  --star5:#4fb5ba; --star4:#2f7f83; --star3:#4b5866; --star2:#b9813f; --star1:#d8584c; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:800}
+h3{font-size:16px;font-weight:800}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+section{display:grid;gap:18px}
+.sec-head{display:grid;gap:6px}
+.sec-head p{color:var(--muted);max-width:70ch}
+.note{border:1px solid var(--warn);background:var(--warn-soft);border-radius:6px;padding:14px 16px;display:grid;gap:4px;max-width:80ch}
+.note strong{color:var(--warn)}
+.frame{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:12px;color:var(--muted);letter-spacing:.03em;white-space:nowrap;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.app{font-weight:600;white-space:nowrap}
+.dist{display:flex;height:10px;width:140px;border-radius:2px;overflow:hidden;background:var(--line)}
+.dist span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.neutral{background:var(--accent-soft);color:var(--accent)}
+.flag{font-family:var(--mono);font-size:11px;color:var(--warn);margin-left:4px}
+.pains{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.pain{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px 18px;align-items:center;padding-block:6px;border-bottom:1px dashed var(--line)}
+.pain:last-child{border-bottom:0}
+.pain-t{min-width:0}
+.pain-t b{display:block;font-weight:600}
+.pain-t small{color:var(--muted);font-size:13px}
+.meter{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.meter i{height:14px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--bad)}
+.meter-l{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;margin-top:3px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tier{display:grid;gap:10px}
+.tier-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tier-h p{color:var(--muted);font-size:13px}
+.badge{font-family:var(--mono);font-size:12px;font-weight:500;padding:2px 8px;border-radius:4px;color:var(--bg)}
+.b0{background:var(--bad)} .b1{background:var(--warn)} .b2{background:var(--accent)} .b3{background:var(--muted)}
+.feat{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 64px;gap:4px 16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.feat .n{font-family:var(--mono);color:var(--muted);font-size:13px;padding-top:2px}
+.feat .what{font-weight:600}
+.feat .what small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.feat .why{font-size:13.5px;color:var(--muted);min-width:0}
+.feat .diff{font-size:12px;text-align:right;color:var(--muted);white-space:nowrap}
+.feat .diff b{display:block;font-family:var(--mono);color:var(--ink);font-weight:500;font-size:13px}
+.corridors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.corr{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px}
+.corr b{display:block;margin-bottom:2px}
+.corr span{color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.two > div{display:grid;gap:14px;align-content:start;min-width:0}
+.list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.list li{display:grid;gap:3px;padding-left:14px;border-left:3px solid var(--line)}
+.list li.hot{border-left-color:var(--bad)}
+.list li b{font-weight:600}
+.list li span{color:var(--muted);font-size:14px}
+#backlog{display:grid;gap:28px}
+footer{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:20px}
+footer code{font-family:var(--mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line);padding:1px 5px;border-radius:3px}
+@media (max-width:640px){
+  .feat{grid-template-columns:32px minmax(0,1fr)}
+  .feat .why{grid-column:2}
+  .feat .diff{grid-column:2;text-align:left}
+  .feat .diff b{display:inline;margin-left:6px}
+  .pain{grid-template-columns:minmax(0,1fr)}
+  .meter-l{text-align:left}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Utransfer · 경쟁사 리뷰 분석 · App Store KR</div>
+  <h1>송금앱 리뷰 레이더</h1>
+  <p class="lede">국내 해외송금 앱 7곳의 App Store 리뷰를 모두 읽고, 사용자가 반복해서 불만을 말하거나 직접 요청한 기능을 Utransfer가 만들 순서대로 정리했습니다.</p>
+  <div class="meta">
+    <span>분석일 <b>2026-11-04</b></span>
+    <span>리뷰 <b>2,068건</b></span>
+    <span>대상 <b>모인 · 한패스 · 센트비 · 크로스 · 지머니트랜스 · E9Pay · GME</b></span>
+    <span>업데이트 <b>매주 월요일</b></span>
+    <span>마지막 업데이트 <b id="last-updated">2026-11-04</b></span>
+  </div>
+</header>
+
+<section id="weekly-section">
+  <div class="sec-head">
+    <h2>주간 업데이트</h2>
+    <p>매주 월요일 새로 올라온 리뷰만 읽고, 새 이슈와 경쟁사 동향을 위에 추가합니다.</p>
+  </div>
+  <ul class="list" id="weekly">
+    <!-- WEEKLY:START (newest first; each item: <li><b>YYYY-MM-DD · 제목</b><span>내용</span></li>) -->
+    <li><b>2026-11-04 · 최초 전수 분석</b><span>7개 앱 리뷰 2,068건을 분석해 아래 백로그를 만들었습니다. 다음 업데이트는 11월 9일(월)입니다.</span></li>
+    <!-- WEEKLY:END -->
+  </ul>
+</section>
+
+<div class="note">
+  <strong>별점은 그대로 믿기 어렵습니다</strong>
+  <p>크로스는 리뷰를 쓰면 1만 포인트를 준다는 리뷰가 있고, 지머니트랜스는 제목과 문장이 같은 크메르어 리뷰가 44건입니다. 한패스·센트비·GME도 특정 날짜에 5점 리뷰가 몰려 있습니다. 그래서 판단은 3점 이하 리뷰와 "다만…"으로 시작하는 단서 문장을 기준으로 했습니다.</p>
+</div>
+
+<section>
+  <div class="sec-head">
+    <h2>경쟁사 현황</h2>
+    <p>앱마다 최신 리뷰를 최대 500건까지 수집했습니다(Apple 제공 한도). 막대는 별점 분포이고, 평균 옆 * 표시는 보상형 리뷰가 의심되는 앱입니다.</p>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--star5)"></i>5점</span><span><i style="background:var(--star4)"></i>4점</span><span><i style="background:var(--star3)"></i>3점</span><span><i style="background:var(--star2)"></i>2점</span><span><i style="background:var(--star1)"></i>1점</span>
+  </div>
+  <div class="frame">
+    <table>
+      <thead><tr><th>앱</th><th>리뷰</th><th>평균</th><th>별점 분포</th><th>최근 흐름</th><th>강점</th><th>약점</th><th>주 고객층</th></tr></thead>
+      <tbody id="apps"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>7개 앱 공통 페인포인트</h2>
+    <p>칸 하나가 앱 하나입니다. 빨간 칸이 많을수록 시장 전체가 못 풀고 있는 문제이고, Utransfer가 해결하면 그대로 차별점이 됩니다.</p>
+  </div>
+  <div class="pains" id="pains"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Feature 백로그</h2>
+    <p>P0은 경쟁사 1점 리뷰를 직접 없애는 신뢰 기능입니다. 난이도는 리뷰 근거와 일반적인 구현 범위로 매긴 추정치입니다.</p>
+  </div>
+  <div class="filters" role="group" aria-label="우선순위 필터">
+    <button type="button" id="f-all" data-tier="all" aria-pressed="true">전체</button>
+    <button type="button" id="f-p0" data-tier="0" aria-pressed="false">P0 신뢰</button>
+    <button type="button" id="f-p1" data-tier="1" aria-pressed="false">P1 지원·온보딩</button>
+    <button type="button" id="f-p2" data-tier="2" aria-pressed="false">P2 리텐션</button>
+    <button type="button" id="f-p3" data-tier="3" aria-pressed="false">P3 코리도</button>
+  </div>
+  <div id="backlog"></div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>지금 뺏어올 수 있는 고객</h2>
+    <ul class="list">
+      <li class="hot"><b>한패스 이탈층</b><span>최근 3개월 평균 1.57. 받기 수수료와 카드 연회비, 하루 15~20개 알림, v6.0 이후 복잡해진 화면이 원인입니다. 베트남어·우즈벡어 사용자 비중이 큽니다. "받기 무료, 연회비 0, 알림 최소, 송금 중심 화면"으로 대응합니다.</span></li>
+      <li class="hot"><b>E9Pay 이탈층</b><span>2024년 이후 평균 1점대이고 리뷰 유입도 멈췄습니다. CIS·몽골 사용자이며, 로그인과 앱 안정성만 갖춰도 흡수할 수 있습니다.</span></li>
+      <li><b>센트비 속도 약속 불이행</b><span>8월 "거래량 급증"으로 유료 당일송금이 지연됐습니다. 속도 보장과 미이행 시 수수료 환급을 메시지로 쓸 수 있습니다.</span></li>
+      <li><b>지머니트랜스 "한국인 송금 불가"</b><span>가입을 마친 뒤에야 외국인 전용이라고 알려줍니다. 내·외국인 모두 지원한다면 홍보 포인트가 됩니다.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>경쟁사가 잘하는 것</h2>
+    <ul class="list">
+      <li><b>크로스: 송금 말고도 앱을 열 이유</b><span>출석 포인트로 수수료를 상계하고, 베트남·태국 식품몰을 운영합니다.</span></li>
+      <li><b>지머니트랜스: 오프라인 온보딩</b><span>지점의 모국어 직원이 가입부터 설정까지 대신 해줍니다. 이 방식으로 캄보디아·남아시아·아프리카 같은 롱테일 국가를 확보했습니다.</span></li>
+      <li><b>한패스: 생활 슈퍼앱</b><span>체크카드, 교통카드, 3% 캐시백, 교통 예매를 제공합니다. 다만 기능이 너무 많아지면서 v6.0 이후 역풍을 맞았습니다.</span></li>
+      <li><b>GME·크로스: 초 단위 도착</b><span>"30초 만에 입금"이 이제 시장의 기본 기대치입니다.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>원본 리뷰와 수집 스크립트는 <code>Desktop/files/competitor-reviews/</code>에 있고, 주간 리포트는 <code>reports/YYYY-MM-DD_weekly.md</code>로 쌓입니다.</p>
+  <p>한계: App Store는 앱마다 최신 500건까지만 제공해서 크로스는 약 2개월치만 들어 있습니다. Google Play 리뷰는 포함하지 않았습니다. 언급 수는 리뷰를 직접 읽고 센 근사치입니다.</p>
+</footer>
+</div>
+
+<script>
+const APPS=[
+ {n:"한패스",c:463,a:3.99,d:[324,18,12,9,100],t:["급락 · 최근 3개월 1.57","bad"],s:"속도, 월 무료쿠폰, 카드·생활 기능",w:"수수료 유료화·연회비, 알림 폭탄, 상담 부재",u:"베트남, 중앙아시아, 네팔·필리핀"},
+ {n:"센트비",c:305,a:4.12,d:[222,15,8,2,58],t:["하락 · 최근 3.86","warn"],s:"속도, 생일쿠폰·등급제, 모국어 상담원",w:"유료 익스프레스 지연, 상담 연결 불가, 약관 버튼 버그",u:"베트남, 필리핀, 한국인"},
+ {n:"모인",c:186,a:3.79,d:[112,12,14,7,41],t:["8월 이후 리뷰 0건","warn"],s:"저렴, 최종 수령액 투명, 학생 무료",w:"업데이트 후 실행 불가, 로그인 풀림, 송금 직전 재인증",u:"한국인 유학생·해외거주자"},
+ {n:"크로스",c:500,a:4.90,f:1,d:[465,27,5,0,3],t:["완만 하락 · 5.0→4.79","neutral"],s:"초 단위 도착, 출석포인트, 식품몰",w:"낮은 한도·한도 오류, 고정 수수료 5,000원, 수취인 이름 미검증",u:"베트남, 한국인→필리핀·태국"},
+ {n:"지머니트랜스",c:332,a:4.60,f:1,d:[288,10,5,3,26],t:["캠페인 축소, 불만 비중 증가","warn"],s:"국가별 저수수료, 지점 온보딩, 실명 확인",w:"지연 사유 미안내, 상담 편차",u:"캄보디아, 남아시아, 아프리카"},
+ {n:"GME",c:221,a:4.42,d:[179,8,4,7,23],t:["회복 · 리뷰 증가","good"],s:"즉시 도착, 알리페이·위챗, 다국어 상담",w:"거절 사유를 \"영업비밀\"이라며 안 알려줌, 비자별 한도 미고지",u:"동남아, 중국, CIS"},
+ {n:"E9Pay",c:61,a:3.13,d:[27,5,2,3,24],t:["붕괴 · 2024년 이후 1점대","bad"],s:"(초기) 속도·저렴",w:"로그인·안정성·가입 버그, 숨은 수수료",u:"CIS, 몽골, 중국"}
+];
+const STAR=["--star5","--star4","--star3","--star2","--star1"];
+document.getElementById("apps").innerHTML=APPS.map(a=>{
+  const bar=a.d.map((v,i)=>v?`<span style="width:${v/a.c*100}%;background:var(${STAR[i]})" title="${5-i}점 ${v}건"></span>`:"").join("");
+  return `<tr><td class="app">${a.n}</td><td class="num">${a.c}</td><td class="num">${a.a.toFixed(2)}${a.f?'<span class="flag" title="보상형 리뷰 의심">*</span>':''}</td>
+  <td><div class="dist" role="img" aria-label="5점 ${a.d[0]}, 4점 ${a.d[1]}, 3점 ${a.d[2]}, 2점 ${a.d[3]}, 1점 ${a.d[4]}">${bar}</div></td>
+  <td><span class="chip ${a.t[1]}">${a.t[0]}</span></td><td>${a.s}</td><td>${a.w}</td><td>${a.u}</td></tr>`}).join("");
+
+const PAINS=[
+ ["송금 지연·보류 사유와 예상 시간을 안 알려줌",7,"1점 리뷰의 최대 원인. 한패스 ~30, 센트비 ~25"],
+ ["고객센터 연결 불가, 외국인 상담 공백",7,"한패스 ~35, 센트비 ~22"],
+ ["가입·신분증 인증·재인증 실패",7,"신분증 촬영, 주소 입력, 기기 변경, 송금 직전 재인증"],
+ ["앱 안정성, 로그인 유지 실패",6,"모인 ~38, E9Pay ~18, 한패스 ~17"],
+ ["수수료 불투명, 유료화 반발",6,"받기 수수료, 연회비, 충전 수수료, 결제 직전에야 수수료 노출"],
+ ["한도 미고지, 낮은 한도",5,"비자별·신규가입자 한도, 사전 고지 없는 정책 변경"],
+ ["실패 시 환불 지연, 취소 불가",5,"센트비 ~10, 모인 ~6"],
+ ["앱 안에서 탈퇴 불가",5,"전화·카톡으로만 탈퇴. 스토어 정책 위반 소지"],
+ ["알림·광고 과다, 권한 요청 반복",4,"한패스 \"하루 15~20개\""]
+];
+document.getElementById("pains").innerHTML=PAINS.map(p=>`<div class="pain"><div class="pain-t"><b>${p[0]}</b><small>${p[2]}</small></div>
+ <div><div class="meter" role="img" aria-label="7개 앱 중 ${p[1]}개">${Array.from({length:7},(_,i)=>`<i class="${i<p[1]?'on':''}"></i>`).join("")}</div><div class="meter-l">${p[1]} / 7개 앱</div></div></div>`).join("");
+
+const TIERS=[
+ {t:0,name:"신뢰",desc:"경쟁사 1점 리뷰의 대부분을 직접 없앱니다",items:[
+  ["송금 상태 타임라인 + 예상 도착시각 + 지연 사유 푸시","심사중 / 서류요청 / 송금중 / 완료 단계 표시, 주말·공휴일 지연 사전 고지","7개 앱 전부에서 1점 리뷰 최대 원인","중"],
+  ["보류·거절 사유 안내 + 앱 안에서 서류 제출","\"소득증빙 필요\" 정도의 사유 카테고리면 충분","GME \"영업비밀\" 응대, 센트비 서류 반복 요구, 지머니트랜스","중"],
+  ["송금 전 총비용 확정 화면","보내는 돈 / 수수료(금액) / 적용 환율과 기준 환율 차이 / 받는 돈","E9Pay 결제 직전 수수료 쇼크, 모인 \"변동 수수료 숨김\", 한패스","하"],
+  ["수취인 실명 확인","계좌·지갑 송금 전에 예금주 이름 표시","크로스는 없어서 오송금 1점, 지머니트랜스는 이 기능으로 칭찬","중"],
+  ["실패 시 수수료 포함 즉시 자동 환불 + 처리 전 취소","","센트비, 모인, E9Pay","중"],
+  ["내 한도 화면","비자 종류별 한도, 남은 일·월 한도, 한도 올리는 방법","크로스 불만 1위, GME D-10 비자, 한패스 error62016","하"]]},
+ {t:1,name:"지원·온보딩",desc:"상담과 가입에서 이탈을 막습니다",items:[
+  ["앱 안 다국어 채팅 + 답변 알림 + 대화 기록 보존","응답 시간 목표를 공개","한패스·센트비 최대 불만, 크로스·센트비는 모국어 상담으로 칭찬받음","중"],
+  ["문의 진행 상태 추적","\"확인 중\"이라고 먼저 알려주는 알림","GME \"독촉 안 하면 몇 주\"","하"],
+  ["알림 종류별 끄기, 알림 언어는 사용자가 선택","권한 요청 반복 금지","한패스, GME, 지머니트랜스","하"],
+  ["앱 안에서 회원탈퇴","","5개 앱 불만, Apple 가이드라인 5.1.1(v)","하"],
+  ["신분증 촬영 품질 실시간 감지 + 구체적인 거절 사유","","한패스 \"사유는 랜덤 발송\", 센트비","중"],
+  ["기기 변경 간편 재인증 + 신분증 만료 사전 알림","송금 직전에 재인증 요구하지 않기","GME, 모인","중"],
+  ["외국인 이름·주소 입력 개선","이름 한 단어 허용, 한글 이름 필수 아님, 전국 도로명 주소","센트비 단일 이름, 한패스 A10004, GME 주소 누락","하"],
+  ["Face ID 로그인 + 로그인 유지","","모인 ~15, E9Pay, 센트비 요청","하"],
+  ["여권만으로 가입","외국인등록증 발급 전 신규 입국자","한패스·지머니트랜스 칭찬 포인트","중"]]},
+ {t:2,name:"리텐션",desc:"다시 쓰게 만드는 장치입니다",items:[
+  ["오픈뱅킹 자동출금 송금","가상계좌로 따로 이체하는 단계 제거","크로스 \"이것만 되면 따라올 앱 없음\", GME, 한패스","상"],
+  ["월 무료송금 쿠폰 / 무료 데이 / 첫 송금 무료","자동 적용, 규칙은 단순하게","한패스 충성도 핵심, 크로스 출석 포인트","하"],
+  ["목표 환율 알림","","모인 요청, 환율 타이밍에 민감한 외국인 근로자","하"],
+  ["수취인 즐겨찾기, 빠른 재송금, 수취인별 내역","업데이트 후에도 데이터 유지","크로스·모인 칭찬, E9Pay 데이터 삭제 1점","하"],
+  ["생일 쿠폰·등급제","","센트비 \"이런 앱 처음\"","하"]]}
+];
+const CORR=[["중국","알리페이·위챗 수취 (GME 칭찬, E9Pay 요청)"],["우즈벡·러시아권","UzCard/Humo, Golden Crown. 잘못된 수취 방식을 송금 전에 차단 (E9Pay 1점)"],["필리핀·인도네시아","GCash, e-wallet, 현금 픽업 (한패스·크로스 칭찬)"],["스리랑카","USD 송금 (E9Pay 요청)"],["학비 송금","수취인 메모 30자 초과·특수문자 허용 (모인 반복 요청)"]];
+let n=0;
+document.getElementById("backlog").innerHTML=TIERS.map(T=>`<div class="tier" data-tier="${T.t}"><div class="tier-h"><span class="badge b${T.t}">P${T.t}</span><h3>${T.name}</h3><p>${T.desc}</p></div>
+ ${T.items.map(i=>{n++;return `<div class="feat"><div class="n">${String(n).padStart(2,"0")}</div><div class="what">${i[0]}${i[1]?`<small>${i[1]}</small>`:""}</div><div class="why">${i[2]}</div><div class="diff">난이도<b>${i[3]}</b></div></div>`}).join("")}</div>`).join("")
+ +`<div class="tier" data-tier="3"><div class="tier-h"><span class="badge b3">P3</span><h3>코리도별 수취 수단</h3><p>Utransfer 주력 국가를 확인한 뒤 고릅니다</p></div><div class="corridors">${CORR.map(c=>`<div class="corr"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div></div>`;
+
+const btns=[...document.querySelectorAll(".filters button")];
+function setTier(t){
+  btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tier===t)));
+  document.querySelectorAll("#backlog .tier").forEach(el=>{el.hidden=!(t==="all"||el.dataset.tier===t)});
+  try{localStorage.setItem("tier",t)}catch(e){}
+}
+btns.forEach(b=>b.addEventListener("click",()=>setTier(b.dataset.tier)));
+let saved="all";try{saved=localStorage.getItem("tier")||"all"}catch(e){}
+if(!btns.some(b=>b.dataset.tier===saved))saved="all";
+setTier(saved);
+</script>
+
+</html>
